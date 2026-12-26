@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>REDLINE GYM · Скопје</title>
 <meta name="claude:search" content="Website for a gym in Skopje: dark red-and-black one-page site with membership plans, personal and group training schedule, photo gallery of the space, location with map and a form for members to message the managers. Gym landing page, fitness club website.">
-<meta name="description" content="REDLINE GYM, Мирослав Крлежа 68, Скопје. Отворено понеделник до сабота, 07:00–23:00. Членарини од 1.690 ден., персонални и групни тренинзи.">
+<meta name="description" content="REDLINE GYM, Мирослав Крлежа 68, Скопје. Наскоро се отвора. Работно време понеделник до сабота, 07:00–23:00. Членарини од 1.690 ден., персонални и групни тренинзи.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -58,6 +58,10 @@ h2 { font-size: clamp(40px, 6vw, 72px); margin-top: 14px; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,.55) 0%, rgba(11,11,12,.2) 35%, rgba(11,11,12,.92) 85%, var(--bg) 100%); }
 .hero .wrap { position: relative; z-index: 1; }
+.soon { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 9px 16px; border-radius: 999px; background: var(--red); color: #fff; font: 700 14px Inter; letter-spacing: .1em; text-transform: uppercase; }
+.soon i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.hero .soon { display: flex; width: max-content; }
 .hero-logo { width: clamp(170px, 22vw, 280px); height: auto; margin-bottom: 26px; filter: drop-shadow(0 8px 30px rgba(0,0,0,.6)); }
 .hero h1 { font-size: clamp(56px, 11vw, 150px); }
 .hero h1 em { font-style: normal; color: var(--red); }
@@ -176,6 +180,7 @@ footer a { color: #fff; }
     <img src="photos/sala.webp" srcset="photos/sala-800.webp 800w, photos/sala.webp 1452w" sizes="100vw" alt="Салата на REDLINE GYM со справи, тегови и хексагонални светла" fetchpriority="high">
     <div class="wrap">
       <img class="hero-logo" src="logo.webp" alt="REDLINE GYM" width="1093" height="651">
+      <span class="soon"><i></i>Наскоро се отвораме</span>
       <span class="kick">Скопје · Мирослав Крлежа 68</span>
       <h1>More than<br>just a <em>gym.</em></h1>
       <p class="tag">Strength<b>.</b> Discipline<b>.</b> Progress<b>.</b></p>
@@ -184,7 +189,7 @@ footer a { color: #fff; }
         <a class="btn ghost" href="#lokacija">Како да стигнете</a>
       </div>
       <div class="facts">
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пон – Саб · 07:00 – 23:00</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пон – Саб · 07:00 – 23:00 по отворањето</span>
         <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Мирослав Крлежа 68, Скопје</span>
       </div>
     </div>
@@ -194,7 +199,7 @@ footer a { color: #fff; }
     <div class="wrap">
       <span class="kick">Membership plans</span>
       <h2>Членарини</h2>
-      <p class="lead">Изберете како сакате да тренирате: месец по месец, со договор, цела година однапред или со студентска членарина.</p>
+      <p class="lead">Изберете како сакате да тренирате: месец по месец, со договор, цела година однапред или со студентска членарина. Членарините важат од отворањето на салата.</p>
       <div class="plans">
         <article class="plan">
           <h3>Flex Monthly</h3>
@@ -273,7 +278,8 @@ footer a { color: #fff; }
         <div class="info">
           <div><small>Адреса</small><b>Мирослав Крлежа 68</b><span>1000 Скопје</span></div>
           <div><small>Email</small><b style="font:600 17px Inter;text-transform:none;letter-spacing:0;overflow-wrap:anywhere"><a href="mailto:info.redlinegymcentar@gmail.com">info.redlinegymcentar@gmail.com</a></b></div>
-          <div><small>Работно време</small><b>07:00 – 23:00</b><span>Понеделник – сабота · недела затворено</span></div>
+          <div><small>Работно време по отворањето</small><b>07:00 – 23:00</b><span>Понеделник – сабота · недела затворено</span></div>
+          <div><small>Статус</small><b>Наскоро се отвораме</b><span>Следете не на Instagram за датумот на отворање.</span></div>
           <a class="btn red" href="https://www.google.com/maps/place/Miroslav+Krleza+68,+Skopje+1000/@42.0011913,21.4219275,18z" target="_blank" rel="noopener">Отвори во Google Maps</a>
         </div>
         <div class="map"><iframe title="Мапа: REDLINE GYM, Мирослав Крлежа 68, Скопје" src="https://www.google.com/maps?q=42.0011913,21.4219275&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
