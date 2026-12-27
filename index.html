@@ -92,6 +92,9 @@ h2 { font-size: clamp(40px, 6vw, 72px); margin-top: 14px; }
 .entry svg { flex: none; color: var(--red2); margin-top: 1px; }
 .motto { font: 700 clamp(40px, 7vw, 92px)/1 Oswald; letter-spacing: .01em; text-transform: uppercase; }
 .motto b { color: var(--red2); font-weight: 600; }
+.plan.hot { z-index: 1; box-shadow: 0 18px 50px rgba(227,20,27,.28); }
+.plan.hot h3 { font-size: 30px; } .plan.hot .price { font-size: 52px; }
+@media (min-width: 1001px) { .plan.hot { margin: -18px 0; padding: 40px 28px 38px; transform: scale(1.04); } }
 @media (max-width: 1000px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .plans { grid-template-columns: 1fr; } }
 
