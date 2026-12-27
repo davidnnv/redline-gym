@@ -85,6 +85,8 @@ h2 { font-size: clamp(40px, 6vw, 72px); margin-top: 14px; }
 .mband > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
 .mband::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,.92) 0%, rgba(11,11,12,.55) 60%, rgba(11,11,12,.25) 100%); }
 .mband .wrap { position: relative; z-index: 1; }
+.entry { display: flex; gap: 14px; align-items: flex-start; max-width: 620px; margin-top: 22px; padding: 16px 18px; border-radius: 6px; background: rgba(227,20,27,.1); border: 1px solid rgba(227,20,27,.35); color: var(--fg); font-size: 16px; line-height: 1.5; }
+.entry svg { flex: none; color: var(--red2); margin-top: 1px; }
 .motto { font: 700 clamp(40px, 7vw, 92px)/1 Oswald; letter-spacing: .01em; text-transform: uppercase; }
 .motto b { color: var(--red2); font-weight: 600; }
 @media (max-width: 1000px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -200,6 +202,7 @@ footer a { color: #fff; }
       <span class="kick">Membership plans</span>
       <h2>Членарини</h2>
       <p class="lead">Изберете како сакате да тренирате: месец по месец, со договор, цела година однапред или со студентска членарина. Членарините важат од отворањето на салата.</p>
+      <p class="entry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>Влез со апликација.</b> Секој член добива апликација на телефонот и при влез го скенира својот QR-код на рецепција.</span></p>
       <div class="plans">
         <article class="plan">
           <h3>Flex Monthly</h3>
@@ -244,7 +247,7 @@ footer a { color: #fff; }
         </article>
         <article class="tcard">
           <img class="tphoto" src="photos/tegovi-700.webp" alt="" loading="lazy" width="700" height="1050">
-          <h3>Групни тренинзи со KJ</h3>
+          <h3>Групни тренинзи</h3>
           <p>Секоја недела, отворени за сите нивоа: од почетници до напредни.</p>
           <ul class="sched">
             <li><b>Вторник</b><time>18:00</time><span>Горен дел од телото (Upper Body)</span></li>
@@ -329,7 +332,7 @@ footer a { color: #fff; }
 <footer>
   <div class="wrap">
     <img src="emblem.png" alt="" width="52" height="20" style="height:20px;width:auto;display:inline;vertical-align:-4px;margin-right:8px"><span>© <span id="y"></span> REDLINE GYM · Булевар Словенија, Скопје · <a href="mailto:info.redlinegymcentar@gmail.com">info.redlinegymcentar@gmail.com</a></span>
-    <span><a href="https://www.instagram.com/redlineboxmk/" target="_blank" rel="noopener">Instagram @redlineboxmk</a> · Сајт и членарини: <a href="https://roster.iomys.mk/" target="_blank" rel="noopener">Roster</a></span>
+    <span><a href="https://www.instagram.com/redlineboxmk/" target="_blank" rel="noopener">Instagram @redlineboxmk</a></span>
   </div>
 </footer>
 
