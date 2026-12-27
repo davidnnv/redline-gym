@@ -42,12 +42,17 @@ h2 { font-size: clamp(40px, 6vw, 72px); margin-top: 14px; }
 .links { display: flex; gap: 26px; }
 .links a { text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 .links a:hover { color: #fff; }
+.right { display: flex; align-items: center; gap: 22px; }
+.lang { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; font: 600 13px Inter; letter-spacing: .1em; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.lang:hover { background: rgba(255,255,255,.14); } .lang:active { transform: scale(.96); }
 .burger { display: none; width: 44px; height: 44px; border: 0; border-radius: 4px; background: rgba(255,255,255,.08); color: #fff; position: relative; }
 .burger i { position: absolute; left: 12px; right: 12px; height: 2px; background: currentColor; transition: transform .18s ease, opacity .12s; }
 .burger i:nth-child(1) { top: 15px; } .burger i:nth-child(2) { top: 21px; } .burger i:nth-child(3) { top: 27px; }
 .burger.on i:nth-child(1) { transform: translateY(6px) rotate(45deg); } .burger.on i:nth-child(2) { opacity: 0; } .burger.on i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 @media (max-width: 860px) {
   .burger { display: block; }
+  .right { gap: 8px; } .lang { height: 44px; padding: 0 12px; }
+  .nav .wrap { gap: 12px; } .logo { min-width: 0; }
   .links { position: fixed; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: transform .16s ease, opacity .12s, visibility 0s .16s; }
   .links.on { transform: none; opacity: 1; visibility: visible; transition: transform .16s ease, opacity .12s; }
   .links a { padding: 14px 0; font-size: 17px; color: #fff; border-bottom: 1px solid var(--line); }
@@ -89,6 +94,7 @@ h2 { font-size: clamp(40px, 6vw, 72px); margin-top: 14px; }
 .entry svg { flex: none; color: var(--red2); margin-top: 1px; }
 .motto { font: 700 clamp(40px, 7vw, 92px)/1 Oswald; letter-spacing: .01em; text-transform: uppercase; }
 .motto b { color: var(--red2); font-weight: 600; }
+@media (max-width: 420px) { .logo small { display: none; } }
 @media (max-width: 1000px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .plans { grid-template-columns: 1fr; } }
 
@@ -165,34 +171,37 @@ footer a { color: #fff; }
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="REDLINE GYM, на почеток"><img src="emblem.png" alt="" width="68" height="26">REDLINE<small>GYM</small></a>
+    <a class="logo" href="#top" aria-label="REDLINE GYM, на почеток" data-en-aria="REDLINE GYM, back to top"><img src="emblem.png" alt="" width="68" height="26">REDLINE<small>GYM</small></a>
+    <div class="right">
     <nav class="links" id="links">
-      <a href="#clenarini">Членарини</a>
-      <a href="#treninzi">Тренинзи</a>
-      <a href="#prostor">Просторот</a>
-      <a href="#lokacija">Локација</a>
-      <a href="#menadzeri">Пишете ни</a>
+      <a href="#clenarini" data-en="Memberships">Членарини</a>
+      <a href="#treninzi" data-en="Training">Тренинзи</a>
+      <a href="#prostor" data-en="The space">Просторот</a>
+      <a href="#lokacija" data-en="Location">Локација</a>
+      <a href="#menadzeri" data-en="Contact us">Пишете ни</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Мени" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langCode">EN</span></button>
+    <button class="burger" id="burger" aria-label="Мени" data-en-aria="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <img src="photos/sala.webp" srcset="photos/sala-800.webp 800w, photos/sala.webp 1452w" sizes="100vw" alt="Салата на REDLINE GYM со справи, тегови и хексагонални светла" fetchpriority="high">
+    <img src="photos/sala.webp" srcset="photos/sala-800.webp 800w, photos/sala.webp 1452w" sizes="100vw" alt="Салата на REDLINE GYM со справи, тегови и хексагонални светла" data-en-alt="The REDLINE GYM floor with machines, weights and hexagon lights" fetchpriority="high">
     <div class="wrap">
       <img class="hero-logo" src="logo.webp" alt="REDLINE GYM" width="1093" height="651">
-      <span class="soon"><i></i>Наскоро се отвораме</span>
-      <span class="kick">Скопје · Булевар Словенија</span>
+      <span class="soon" data-en="&lt;i&gt;&lt;/i&gt;Opening soon"><i></i>Наскоро се отвораме</span>
+      <span class="kick" data-en="Skopje · Bulevar Slovenija">Скопје · Булевар Словенија</span>
       <h1>More than<br>just a <em>gym.</em></h1>
       <p class="tag">Strength<b>.</b> Discipline<b>.</b> Progress<b>.</b></p>
       <div class="cta">
-        <a class="btn red" href="#clenarini">Види членарини</a>
-        <a class="btn ghost" href="#lokacija">Како да стигнете</a>
+        <a class="btn red" href="#clenarini" data-en="See memberships">Види членарини</a>
+        <a class="btn ghost" href="#lokacija" data-en="Get directions">Како да стигнете</a>
       </div>
       <div class="facts">
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пон – Саб · 07:00 – 23:00 по отворањето</span>
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Булевар Словенија, Скопје</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-en="Mon – Sat · 07:00 – 23:00 once we open">Пон – Саб · 07:00 – 23:00 по отворањето</span></span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-en="Bulevar Slovenija, Skopje">Булевар Словенија, Скопје</span></span>
       </div>
     </div>
   </section>
@@ -200,30 +209,30 @@ footer a { color: #fff; }
   <section id="clenarini">
     <div class="wrap">
       <span class="kick">Membership plans</span>
-      <h2>Членарини</h2>
-      <p class="lead">Изберете како сакате да тренирате: месец по месец, со договор, цела година однапред или со студентска членарина. Членарините важат од отворањето на салата.</p>
-      <p class="entry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>Влез со апликација.</b> Секој член добива апликација на телефонот и при влез го скенира својот QR-код на рецепција.</span></p>
+      <h2 data-en="Memberships">Членарини</h2>
+      <p class="lead" data-en="Choose how you want to train: month to month, on a contract, a full year upfront or with a student membership. Memberships start when the gym opens.">Изберете како сакате да тренирате: месец по месец, со договор, цела година однапред или со студентска членарина. Членарините важат од отворањето на салата.</p>
+      <p class="entry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span data-en="&lt;b&gt;Entry with the app.&lt;/b&gt; Every member gets an app on their phone and scans their QR code at reception to get in."><b>Влез со апликација.</b> Секој член добива апликација на телефонот и при влез го скенира својот QR-код на рецепција.</span></p>
       <div class="plans">
         <article class="plan">
           <h3>Flex Monthly</h3>
-          <div class="price">2.590<small>ден. / месечно</small></div>
-          <p>Без долгорочна обврска. Откажување со 30-дневна претходна најава.</p>
+          <div class="price" data-en="2,590&lt;small&gt;MKD / month&lt;/small&gt;">2.590<small>ден. / месечно</small></div>
+          <p data-en="No long-term commitment. Cancel with 30 days’ notice.">Без долгорочна обврска. Откажување со 30-дневна претходна најава.</p>
         </article>
         <article class="plan hot">
-          <span class="badge">Најисплатливо месечно</span>
+          <span class="badge" data-en="Best monthly value">Најисплатливо месечно</span>
           <h3>12-Month Commitment</h3>
-          <div class="price">1.990<small>ден. / месечно</small></div>
-          <p>Членство со договор на 12 месеци.</p>
+          <div class="price" data-en="1,990&lt;small&gt;MKD / month&lt;/small&gt;">1.990<small>ден. / месечно</small></div>
+          <p data-en="Membership on a 12-month contract.">Членство со договор на 12 месеци.</p>
         </article>
         <article class="plan">
           <h3>Year in Full</h3>
-          <div class="price">20.990<small>ден. / годишно</small></div>
-          <p>Цела година однапред, со една уплата.</p>
+          <div class="price" data-en="20,990&lt;small&gt;MKD / year&lt;/small&gt;">20.990<small>ден. / годишно</small></div>
+          <p data-en="A full year upfront, in a single payment.">Цела година однапред, со една уплата.</p>
         </article>
         <article class="plan">
           <h3>Student</h3>
-          <div class="price">1.690<small>ден. / месечно</small></div>
-          <p>Специјална членарина за студенти, со потврда за редовен студентски статус.</p>
+          <div class="price" data-en="1,690&lt;small&gt;MKD / month&lt;/small&gt;">1.690<small>ден. / месечно</small></div>
+          <p data-en="Special membership for students, with proof of full-time student status.">Специјална членарина за студенти, со потврда за редовен студентски статус.</p>
         </article>
       </div>
     </div>
@@ -237,23 +246,23 @@ footer a { color: #fff; }
   <section id="treninzi" class="band">
     <div class="wrap">
       <span class="kick">Training</span>
-      <h2>Тренинзи</h2>
+      <h2 data-en="Training">Тренинзи</h2>
       <div class="two">
         <article class="tcard">
           <img class="tphoto" src="photos/sajla-700.webp" alt="" loading="lazy" width="700" height="933">
-          <h3>Персонални тренинзи</h3>
-          <p>Во REDLINE GYM работат сертифицирани персонални тренери кои нудат индивидуални тренинзи. Термините ги договарате директно со избраниот тренер, според вашите цели, потреби и распоред.</p>
-          <p class="em">Вашите цели. Вашето темпо. Вашиот напредок.</p>
+          <h3 data-en="Personal training">Персонални тренинзи</h3>
+          <p data-en="REDLINE GYM has certified personal trainers who offer one-on-one sessions. You book your sessions directly with the trainer you choose, around your goals, needs and schedule.">Во REDLINE GYM работат сертифицирани персонални тренери кои нудат индивидуални тренинзи. Термините ги договарате директно со избраниот тренер, според вашите цели, потреби и распоред.</p>
+          <p class="em" data-en="Your goals. Your pace. Your progress.">Вашите цели. Вашето темпо. Вашиот напредок.</p>
         </article>
         <article class="tcard">
           <img class="tphoto" src="photos/tegovi-700.webp" alt="" loading="lazy" width="700" height="1050">
-          <h3>Групни тренинзи</h3>
-          <p>Секоја недела, отворени за сите нивоа: од почетници до напредни.</p>
+          <h3 data-en="Group classes">Групни тренинзи</h3>
+          <p data-en="Every week, open to all levels, from beginners to advanced.">Секоја недела, отворени за сите нивоа: од почетници до напредни.</p>
           <ul class="sched">
-            <li><b>Вторник</b><time>18:00</time><span>Горен дел од телото (Upper Body)</span></li>
-            <li><b>Четврток</b><time>18:00</time><span>Долен дел од телото (Lower Body)</span></li>
+            <li><b data-en="Tuesday">Вторник</b><time>18:00</time><span data-en="Upper body">Горен дел од телото (Upper Body)</span></li>
+            <li><b data-en="Thursday">Четврток</b><time>18:00</time><span data-en="Lower body">Долен дел од телото (Lower Body)</span></li>
           </ul>
-          <p>За пријавување и повеќе информации, обратете се на рецепција.</p>
+          <p data-en="To sign up or for more information, ask at reception.">За пријавување и повеќе информации, обратете се на рецепција.</p>
         </article>
       </div>
     </div>
@@ -262,13 +271,13 @@ footer a { color: #fff; }
   <section id="prostor">
     <div class="wrap">
       <span class="kick">The space</span>
-      <h2>Просторот</h2>
+      <h2 data-en="The space">Просторот</h2>
       <div class="gal">
-        <figure class="a"><img src="photos/kardio.webp" srcset="photos/kardio-800.webp 800w, photos/kardio.webp 1462w" sizes="(max-width: 860px) 100vw, 780px" alt="Кардио зона со траки и степер справи под сино неонско светло" loading="lazy"><figcaption>Кардио</figcaption></figure>
-        <figure class="b"><img src="photos/tushevi.webp" srcset="photos/tushevi-800.webp 800w, photos/tushevi.webp 1452w" sizes="(max-width: 860px) 50vw, 390px" alt="Тушеви со мермерни ѕидови" loading="lazy"><figcaption>Тушеви</figcaption></figure>
-        <figure class="c"><img src="photos/sala-800.webp" alt="Салата со справи и тегови" loading="lazy"><figcaption>Сала</figcaption></figure>
-        <figure class="d"><img src="photos/oporavuvanje-800.webp" alt="Простор за опоравување со када" loading="lazy"><figcaption>Опоравување</figcaption></figure>
-        <figure class="e"><img src="photos/kafe-800.webp" alt="Кафе-кутче со маси и столчиња" loading="lazy"><figcaption>Coffee room</figcaption></figure>
+        <figure class="a"><img src="photos/kardio.webp" srcset="photos/kardio-800.webp 800w, photos/kardio.webp 1462w" sizes="(max-width: 860px) 100vw, 780px" alt="Кардио зона со траки и степер справи под сино неонско светло" data-en-alt="Cardio zone with treadmills and steppers under blue neon light" loading="lazy"><figcaption data-en="Cardio">Кардио</figcaption></figure>
+        <figure class="b"><img src="photos/tushevi.webp" srcset="photos/tushevi-800.webp 800w, photos/tushevi.webp 1452w" sizes="(max-width: 860px) 50vw, 390px" alt="Тушеви со мермерни ѕидови" data-en-alt="Showers with marble walls" loading="lazy"><figcaption data-en="Showers">Тушеви</figcaption></figure>
+        <figure class="c"><img src="photos/sala-800.webp" alt="Салата со справи и тегови" data-en-alt="The gym floor with machines and weights" loading="lazy"><figcaption data-en="Gym floor">Сала</figcaption></figure>
+        <figure class="d"><img src="photos/oporavuvanje-800.webp" alt="Простор за опоравување со када" data-en-alt="Recovery area with a bathtub" loading="lazy"><figcaption data-en="Recovery">Опоравување</figcaption></figure>
+        <figure class="e"><img src="photos/kafe-800.webp" alt="Кафе-кутче со маси и столчиња" data-en-alt="Coffee corner with tables and chairs" loading="lazy"><figcaption>Coffee room</figcaption></figure>
       </div>
     </div>
   </section>
@@ -276,16 +285,16 @@ footer a { color: #fff; }
   <section id="lokacija" class="band">
     <div class="wrap">
       <span class="kick">Visit us</span>
-      <h2>Локација</h2>
+      <h2 data-en="Location">Локација</h2>
       <div class="visit">
         <div class="info">
-          <div><small>Адреса</small><b>Булевар Словенија</b><span>Скопје</span></div>
+          <div><small data-en="Address">Адреса</small><b data-en="Bulevar Slovenija">Булевар Словенија</b><span data-en="Skopje">Скопје</span></div>
           <div><small>Email</small><b style="font:600 17px Inter;text-transform:none;letter-spacing:0;overflow-wrap:anywhere"><a href="mailto:info.redlinegymcentar@gmail.com">info.redlinegymcentar@gmail.com</a></b></div>
-          <div><small>Работно време по отворањето</small><b>07:00 – 23:00</b><span>Понеделник – сабота · недела затворено</span></div>
-          <div><small>Статус</small><b>Наскоро се отвораме</b><span>Следете не на Instagram за датумот на отворање.</span></div>
-          <a class="btn red" href="https://www.google.com/maps/search/?api=1&query=42.0269689,21.4229408" target="_blank" rel="noopener">Отвори во Google Maps</a>
+          <div><small data-en="Opening hours, once we open">Работно време по отворањето</small><b>07:00 – 23:00</b><span data-en="Monday – Saturday · closed on Sunday">Понеделник – сабота · недела затворено</span></div>
+          <div><small data-en="Status">Статус</small><b data-en="Opening soon">Наскоро се отвораме</b><span data-en="Follow us on Instagram for the opening date.">Следете не на Instagram за датумот на отворање.</span></div>
+          <a class="btn red" href="https://www.google.com/maps/search/?api=1&query=42.0269689,21.4229408" target="_blank" rel="noopener" data-en="Open in Google Maps">Отвори во Google Maps</a>
         </div>
-        <div class="map"><iframe title="Мапа: REDLINE GYM, Булевар Словенија, Скопје" src="https://www.google.com/maps?q=42.0269689,21.4229408&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="map"><iframe title="Мапа: REDLINE GYM, Булевар Словенија, Скопје" data-en-title="Map: REDLINE GYM, Bulevar Slovenija, Skopje" src="https://www.google.com/maps?q=42.0269689,21.4229408&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       </div>
     </div>
   </section>
@@ -294,36 +303,36 @@ footer a { color: #fff; }
     <div class="wrap tell">
       <div>
         <span class="kick">Tell the managers</span>
-        <h2>Пишете им на менаџерите</h2>
-        <p class="lead">Пофалба за тренер, забелешка за вработен или предлог за подобрување? Пораката стига директно до менаџерите на REDLINE GYM.</p>
+        <h2 data-en="Write to the managers">Пишете им на менаџерите</h2>
+        <p class="lead" data-en="Praise for a trainer, a concern about a staff member or an idea for improvement? Your message goes straight to the REDLINE GYM managers.">Пофалба за тренер, забелешка за вработен или предлог за подобрување? Пораката стига директно до менаџерите на REDLINE GYM.</p>
         <ul class="points">
-          <li>Секоја порака ја читаат менаџерите, не рецепцијата.</li>
-          <li>Можете да пишете и анонимно.</li>
-          <li>Ако сакате одговор, оставете контакт.</li>
+          <li data-en="Every message is read by the managers, not by reception.">Секоја порака ја читаат менаџерите, не рецепцијата.</li>
+          <li data-en="You can also write anonymously.">Можете да пишете и анонимно.</li>
+          <li data-en="If you want a reply, leave a contact.">Ако сакате одговор, оставете контакт.</li>
         </ul>
         <img class="tellphoto" src="photos/stek-700.webp" alt="" loading="lazy" width="700" height="1245">
       </div>
       <form class="form" id="tellForm" novalidate>
         <fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px">
-          <legend style="font-size:14px;font-weight:600;margin-bottom:8px">За што пишувате?</legend>
+          <legend style="font-size:14px;font-weight:600;margin-bottom:8px" data-en="What are you writing about?">За што пишувате?</legend>
           <div class="chips">
-            <label><input type="radio" name="Тип" value="Пофалба" checked><span>Пофалба</span></label>
-            <label><input type="radio" name="Тип" value="Забелешка"><span>Забелешка</span></label>
-            <label><input type="radio" name="Тип" value="Предлог"><span>Предлог</span></label>
+            <label><input type="radio" name="Тип" value="Пофалба" checked><span data-en="Praise">Пофалба</span></label>
+            <label><input type="radio" name="Тип" value="Забелешка"><span data-en="Concern">Забелешка</span></label>
+            <label><input type="radio" name="Тип" value="Предлог"><span data-en="Suggestion">Предлог</span></label>
           </div>
         </fieldset>
-        <label><span>За кој вработен? <em>(по желба)</em></span><input name="Вработен" autocomplete="off" placeholder="Име или улога, на пр. тренер на рецепција"></label>
-        <label><span>Порака</span><textarea name="Порака" required placeholder="Опишете што се случило или што предлагате."></textarea></label>
-        <label class="anon"><input type="checkbox" id="anon" name="Анонимно" value="да"> Сакам да пишам анонимно</label>
+        <label><span data-en="Which staff member? &lt;em&gt;(optional)&lt;/em&gt;">За кој вработен? <em>(по желба)</em></span><input name="Вработен" autocomplete="off" placeholder="Име или улога, на пр. тренер на рецепција" data-en-ph="Name or role, e.g. trainer, reception"></label>
+        <label><span data-en="Message">Порака</span><textarea name="Порака" required placeholder="Опишете што се случило или што предлагате." data-en-ph="Describe what happened or what you suggest."></textarea></label>
+        <label class="anon"><input type="checkbox" id="anon" name="Анонимно" value="да"> <span data-en="I want to write anonymously">Сакам да пишам анонимно</span></label>
         <div class="row2" id="who">
-          <label><span>Име <em>(по желба)</em></span><input name="Име" autocomplete="name"></label>
-          <label><span>Телефон или email <em>(за одговор)</em></span><input name="Контакт" autocomplete="email"></label>
+          <label><span data-en="Name &lt;em&gt;(optional)&lt;/em&gt;">Име <em>(по желба)</em></span><input name="Име" autocomplete="name"></label>
+          <label><span data-en="Phone or email &lt;em&gt;(for a reply)&lt;/em&gt;">Телефон или email <em>(за одговор)</em></span><input name="Контакт" autocomplete="email"></label>
         </div>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <button class="btn red" type="submit">Испрати до менаџерите</button>
-        <p class="ok" id="ok" role="status">Благодариме! Пораката е испратена до менаџерите.</p>
-        <p class="err" id="err" role="alert">Пораката не се испрати. Обидете се повторно или кажете на рецепција.</p>
-        <p class="note">Пораката ја користиме само за да ја прочитаат менаџерите и, ако оставите контакт, да ви одговорат.</p>
+        <button class="btn red" type="submit" data-en="Send to the managers">Испрати до менаџерите</button>
+        <p class="ok" id="ok" role="status" data-en="Thank you! Your message has been sent to the managers.">Благодариме! Пораката е испратена до менаџерите.</p>
+        <p class="err" id="err" role="alert" data-en="The message was not sent. Please try again or tell reception.">Пораката не се испрати. Обидете се повторно или кажете на рецепција.</p>
+        <p class="note" data-en="We use your message only so the managers can read it and, if you leave a contact, reply to you.">Пораката ја користиме само за да ја прочитаат менаџерите и, ако оставите контакт, да ви одговорат.</p>
       </form>
     </div>
   </section>
@@ -331,7 +340,7 @@ footer a { color: #fff; }
 
 <footer>
   <div class="wrap">
-    <img src="emblem.png" alt="" width="52" height="20" style="height:20px;width:auto;display:inline;vertical-align:-4px;margin-right:8px"><span>© <span id="y"></span> REDLINE GYM · Булевар Словенија, Скопје · <a href="mailto:info.redlinegymcentar@gmail.com">info.redlinegymcentar@gmail.com</a></span>
+    <img src="emblem.png" alt="" width="52" height="20" style="height:20px;width:auto;display:inline;vertical-align:-4px;margin-right:8px"><span>© <span id="y"></span> REDLINE GYM · <span data-en="Bulevar Slovenija, Skopje">Булевар Словенија, Скопје</span> · <a href="mailto:info.redlinegymcentar@gmail.com">info.redlinegymcentar@gmail.com</a></span>
     <span><a href="https://www.instagram.com/redlineboxmk/" target="_blank" rel="noopener">Instagram @redlineboxmk</a></span>
   </div>
 </footer>
@@ -346,6 +355,28 @@ burger.onclick = () => { const on = links.classList.toggle('on'); burger.classLi
 links.querySelectorAll('a').forEach((a) => a.onclick = () => { links.classList.remove('on'); burger.classList.remove('on'); burger.setAttribute('aria-expanded', false) })
 document.getElementById('y').textContent = new Date().getFullYear()
 
+// Language: Macedonian by default, English on the button (remembered, or ?lang=en)
+const ATTR = { enPh: 'placeholder', enAlt: 'alt', enAria: 'aria-label', enTitle: 'title' }
+const META = { mk: ['REDLINE GYM · Скопје', document.querySelector('meta[name=description]').content], en: ['REDLINE GYM · Skopje', 'REDLINE GYM, Bulevar Slovenija, Skopje. Opening soon. Open Monday to Saturday, 07:00–23:00. Memberships from 1,690 MKD, personal training and group classes.'] }
+function setLang(l) {
+  const en = l === 'en'
+  document.documentElement.lang = l
+  document.querySelectorAll('[data-en]').forEach((el) => { if (el.dataset.mk == null) el.dataset.mk = el.innerHTML; el.innerHTML = en ? el.dataset.en : el.dataset.mk })
+  for (const k in ATTR) document.querySelectorAll('[data-' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ']').forEach((el) => {
+    const a = ATTR[k], keep = 'mk' + k
+    if (el.dataset[keep] == null) el.dataset[keep] = el.getAttribute(a) || ''
+    el.setAttribute(a, en ? el.dataset[k] : el.dataset[keep])
+  })
+  document.title = META[l][0]; document.querySelector('meta[name=description]').content = META[l][1]
+  document.getElementById('langCode').textContent = en ? 'MK' : 'EN'
+  document.getElementById('lang').setAttribute('aria-label', en ? 'Префрли на македонски' : 'Switch to English')
+  try { localStorage.setItem('redline.lang', l) } catch {}
+}
+let lang = new URLSearchParams(location.search).get('lang')
+if (lang !== 'en' && lang !== 'mk') { try { lang = localStorage.getItem('redline.lang') } catch {} }
+if (lang === 'en') setLang('en')
+document.getElementById('lang').onclick = () => setLang(document.documentElement.lang === 'en' ? 'mk' : 'en')
+
 const anon = document.getElementById('anon'), who = document.getElementById('who')
 anon.onchange = () => { who.style.display = anon.checked ? 'none' : ''; who.querySelectorAll('input').forEach((i) => i.value = anon.checked ? '' : i.value) }
 const f = document.getElementById('tellForm'), ok = document.getElementById('ok'), err = document.getElementById('err')
@@ -358,6 +389,7 @@ f.onsubmit = async (e) => {
     if (!MANAGERS_EMAIL) throw new Error('no email yet')
     const data = Object.fromEntries(new FormData(f))
     data._subject = 'REDLINE: ' + data['Тип'] + ' од член'
+    if (document.documentElement.lang === 'en') data['Јазик'] = 'англиски'
     const r = await fetch('https://formsubmit.co/ajax/' + MANAGERS_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
     if (!r.ok) throw new Error(r.status)
     f.reset(); who.style.display = ''; ok.style.display = 'block'
